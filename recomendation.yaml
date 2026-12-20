@@ -29,13 +29,13 @@
   - name: download ths recommendation code form git
     ansible.builtin.git:
       repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
-      dest: /app
+      dest: /app/recommendation
       version: main
     become_user: botique
 
   - name: install the dependencies 
     ansible.builtin.pip:
-      requirements: /app/src/recommendationservice/requirements.txt
+      requirements: /app/recommendation/src/recommendationservice/requirements.txt
     
     
 
@@ -47,7 +47,7 @@
 
   - name: daemon re load 
     ansible.builtin.systemd_service:
-      name: recommendation.service
+      name: recommendation
       state: started
       daemon_reload: true
       enabled: true 
