@@ -12,7 +12,7 @@ Environment="DOTNET_EnableDiagnostics=0"
 Environment="ASPNETCORE_HTTP_PORTS=7070"
 Environment="REDIS_ADDR=172.31.30.25:6379"
 
-ExecStart=/app/cart/src/cartservice/out/cartservice
+ExecStart=/app/cart/src/cartservice/src/out/cartservice
 
 Restart=always
 RestartSec=5
