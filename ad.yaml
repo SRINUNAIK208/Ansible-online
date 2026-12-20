@@ -1,7 +1,7 @@
 
 - name: configure the adservice server
   become: yes
-  hosts: adservice
+  hosts: ad
   tasks:
 
   - name: install java
@@ -29,20 +29,20 @@
   - name: download the adservice code from git
     ansible.builtin.git:
       repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
-      dest: /app
+      dest: /app/ad
       version: main
     become_user: botique
 
   - name: download gradle dependencies
     ansible.builtin.command: ./gradlew downloadRepos
     args:
-      chdir: /app/src/adservice
+      chdir: /app/ad/src/adservice
     become_user: botique
 
   - name: build adservice application
     ansible.builtin.command: ./gradlew installDist
     args:
-      chdir: /app/src/adservice
+      chdir: /app/ad/src/adservice
     become_user: botique
 
   - name: create the systemd service
@@ -52,7 +52,7 @@
 
   - name: daemon reload
     ansible.builtin.systemd_service:
-      name: adservice.service
+      name: adservice
       state: started
       daemon_reload: true
       enabled: true
