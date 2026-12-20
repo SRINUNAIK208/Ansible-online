@@ -25,20 +25,20 @@
   - name: download ths checkout code form git
     ansible.builtin.git:
       repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
-      dest: /app
+      dest: /app/checkout
       version: main
     become_user: botique
 
   - name: download the dependencies 
     ansible.builtin.command: go mod download
     args:
-      chdir: /app/src/checkoutservice
+      chdir: /app/checkout/src/checkoutservice
     become_user: botique
 
   - name: build checkout appplication
     ansible.builtin.command: go build -o checkout . 
     args:
-      chdir: /app/src/checkoutservice 
+      chdir: /app/checkout/src/checkoutservice 
     become_user: botique
 
   - name: create the systemd service
@@ -48,7 +48,7 @@
 
   - name: daemon re load 
     ansible.builtin.systemd_service:
-      name: checkout.service
+      name: checkout
       state: started
       daemon_reload: true
       enabled: true 

@@ -25,20 +25,20 @@
   - name: download ths shipping code form git
     ansible.builtin.git:
       repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
-      dest: /app
+      dest: /app/shipping
       version: main
     become_user: botique
 
   - name: download the dependencies 
     ansible.builtin.command: go mod download
     args:
-      chdir: /app/src/shippingservice
+      chdir: /app/shipping/src/shippingservice
     become_user: botique
 
   - name: build shipping appplication
     ansible.builtin.command: go build -o shipping . 
     args:
-      chdir: /app/src/shippingservice 
+      chdir: /app/shipping/src/shippingservice 
     become_user: botique
 
   - name: create the systemd service
@@ -48,7 +48,7 @@
 
   - name: daemon re load 
     ansible.builtin.systemd_service:
-      name: shipping.service
+      name: shipping
       state: started
       daemon_reload: true
       enabled: true 
