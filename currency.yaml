@@ -29,7 +29,7 @@
   - name: download ths checkout code form git
     ansible.builtin.git:
       repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
-      dest: /app
+      dest: /app/currency
       version: main
     become_user: botique
 
