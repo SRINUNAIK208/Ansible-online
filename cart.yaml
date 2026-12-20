@@ -48,12 +48,12 @@
 
   - name: create the systemd service
     ansible.builtin.copy:
-      src: cartservice.service
-      dest: /etc/systemd/system/cartservice.service
+      src: cart.service
+      dest: /etc/systemd/system/cart.service
 
   - name: daemon reload
     ansible.builtin.systemd_service:
-      name: cartservice
+      name: cart
       state: started
       daemon_reload: true
       enabled: true
