@@ -29,13 +29,13 @@
   - name: download ths email code form git
     ansible.builtin.git:
       repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
-      dest: /app
+      dest: /app/email
       version: main
     become_user: botique
 
   - name: install the dependencies 
     ansible.builtin.pip:
-      requirements: /app/src/emailservice/requirements.txt
+      requirements: /app/email/src/emailservice/requirements.txt
     
     
 
