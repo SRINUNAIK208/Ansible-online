@@ -47,7 +47,7 @@
 
   - name: daemon re load 
     ansible.builtin.systemd_service:
-      name: currency.service
+      name: currency
       state: started
       daemon_reload: true
       enabled: true 

@@ -29,7 +29,7 @@
   - name: download cartservice code from git
     ansible.builtin.git:
       repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
-      dest: /app
+      dest: /app/cart
       version: main
     become_user: botique
 
@@ -43,7 +43,7 @@
       -c Release
       -o out
     args:
-      chdir: /app/src/cartservice
+      chdir: /app/cart/src/cartservice
     become_user: botique
 
   - name: create the systemd service
@@ -53,7 +53,7 @@
 
   - name: daemon reload
     ansible.builtin.systemd_service:
-      name: cartservice.service
+      name: cartservice
       state: started
       daemon_reload: true
       enabled: true
