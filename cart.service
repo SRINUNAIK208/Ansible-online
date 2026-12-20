@@ -6,7 +6,7 @@ After=network.target
 [Service]
 User=botique
 Group=botique
-WorkingDirectory=/app/cart/src/cartservice/out
+WorkingDirectory=/app/cart/src/cartservice/src/out
 
 Environment="DOTNET_EnableDiagnostics=0"
 Environment="ASPNETCORE_HTTP_PORTS=7070"

@@ -43,7 +43,7 @@
       -c Release
       -o out
     args:
-      chdir: /app/cart/src/cartservice
+      chdir: /app/cart/src/cartservice/src
     become_user: botique
 
   - name: create the systemd service
