@@ -1,4 +1,4 @@
-- name: configure frontend server
+- name: configure product server
   become: yes 
   hosts: product
   tasks:
@@ -25,20 +25,20 @@
   - name: download ths frontend code form git
     ansible.builtin.git:
       repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
-      dest: /app
+      dest: /app/product
       version: main
     become_user: botique
 
   - name: download the dependencies 
     ansible.builtin.command: go mod download
     args:
-      chdir: /app/src/productcatalogservice
+      chdir: /app/product/src/productcatalogservice
     become_user: botique
 
   - name: build frontend appplication
     ansible.builtin.command: go build -o productcatalog . 
     args:
-      chdir: /app/src/productcatalogservice 
+      chdir: /app/product/src/productcatalogservice 
     become_user: botique
 
   - name: create the systemd service
