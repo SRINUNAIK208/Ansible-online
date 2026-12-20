@@ -29,13 +29,13 @@
   - name: download ths payment code form git
     ansible.builtin.git:
       repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
-      dest: /app
+      dest: /app/payment
       version: main
     become_user: botique
 
   - name: install the dependencies 
     community.general.npm:
-      path: /app/src/paymentservice
+      path: /app/payment/src/paymentservice
       state: present
     
 

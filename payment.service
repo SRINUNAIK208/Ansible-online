@@ -5,13 +5,13 @@ After=network.target
 [Service]
 User=botique
 Group=botique
-WorkingDirectory=/app/src/paymentservice
+WorkingDirectory=/app/payment/src/paymentservice
 
 Environment="PORT=50051"
 Environment="DISABLE_PROFILER=1"
 Environment="ENABLE_TRACING=0"
 
-ExecStart=/usr/bin/node /app/src/paymentservice/index.js
+ExecStart=/usr/bin/node /app/payment/src/paymentservice/index.js
 
 Restart=always
 RestartSec=5
