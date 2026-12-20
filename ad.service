@@ -1,0 +1,21 @@
+
+[Unit]
+Description=Online Boutique Ad Service
+After=network.target
+
+[Service]
+User=botique
+Group=botique
+WorkingDirectory=/app/src/adservice
+
+Environment="PORT=9555"
+Environment="DISABLE_STATS=1"
+Environment="DISABLE_TRACING=1"
+
+ExecStart=/app/src/adservice/build/install/hipstershop/bin/AdService
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

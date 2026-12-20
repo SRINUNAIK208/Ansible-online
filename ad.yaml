@@ -1,0 +1,58 @@
+
+- name: configure the adservice server
+  become: yes
+  hosts: adservice
+  tasks:
+
+  - name: install java
+    ansible.builtin.dnf:
+      name:
+        - java-24-amazon-corretto-devel
+        - git
+      state: present
+
+  - name: create botique system user
+    ansible.builtin.user:
+      name: botique
+      shell: /sbin/nologin
+      system: true
+      home: /app
+
+  - name: create application directory
+    ansible.builtin.file:
+      path: /app
+      state: directory
+      owner: botique
+      group: botique
+      mode: '0755'
+
+  - name: download the adservice code from git
+    ansible.builtin.git:
+      repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
+      dest: /app
+      version: main
+    become_user: botique
+
+  - name: download gradle dependencies
+    ansible.builtin.command: ./gradlew downloadRepos
+    args:
+      chdir: /app/src/adservice
+    become_user: botique
+
+  - name: build adservice application
+    ansible.builtin.command: ./gradlew installDist
+    args:
+      chdir: /app/src/adservice
+    become_user: botique
+
+  - name: create the systemd service
+    ansible.builtin.copy:
+      src: adservice.service
+      dest: /etc/systemd/system/adservice.service
+
+  - name: daemon reload
+    ansible.builtin.systemd_service:
+      name: adservice.service
+      state: started
+      daemon_reload: true
+      enabled: true

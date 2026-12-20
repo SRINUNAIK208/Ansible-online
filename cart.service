@@ -1,0 +1,21 @@
+
+[Unit]
+Description=Online Boutique Cart Service
+After=network.target
+
+[Service]
+User=botique
+Group=botique
+WorkingDirectory=/app/src/cartservice/out
+
+Environment="DOTNET_EnableDiagnostics=0"
+Environment="ASPNETCORE_HTTP_PORTS=7070"
+Environment="REDIS_ADDR=REDIS_PRIVATE_IP:6379"
+
+ExecStart=/app/src/cartservice/out/cartservice
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

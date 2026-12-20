@@ -1,0 +1,62 @@
+- name: configure productcatalog server
+  become: yes 
+  hosts: frontend
+  tasks:
+  - name: install go language
+    ansible.builtin.dnf:
+     name: golang-1.25.9-1.el9_7
+     state: present
+
+  - name: create botique system user 
+    ansible.builtin.user:
+      name: botique
+      shell: /sbin/nologin
+      system: true 
+      home: /app 
+
+  - name: create appplication directory 
+    ansible.builtin.file:
+      path: /app
+      state: directory
+      owner: botique
+      group: botique
+      mode: '0755'
+
+  - name: download product catalog source code
+    ansible.builtin.git:
+      repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
+      dest: /app
+      version: main
+    become_user: botique
+
+  - name: download the dependencies 
+    ansible.builtin.command: go mod download
+    args:
+      chdir: /app/src/frontend
+    become_user: botique
+
+  - name: build productcatalog appplication
+    ansible.builtin.command: go build -o frontend . 
+    args:
+      chdir: /app/src/frontend 
+    become_user: botique
+
+  - name: create the systemd service
+    ansible.builtin.copy:
+      src: frontend.service
+      dest: /etc/systemd/system/frontend.service 
+
+  - name: daemon re load 
+    ansible.builtin.systemd_service:
+      name: frontend
+      state: started
+      daemon_reload: true
+      enabled: true 
+
+  
+
+
+
+
+ 
+   

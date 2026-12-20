@@ -1,0 +1,62 @@
+- name: configure shipping server
+  become: yes 
+  hosts: shipping
+  tasks:
+  - name: install go language
+    ansible.builtin.dnf:
+     name: golang-1.25.9-1.el9_7
+     state: present
+
+  - name: create botique system user 
+    ansible.builtin.user:
+      name: botique
+      shell: /sbin/nologin
+      system: true 
+      home: /app 
+
+  - name: create appplication directory 
+    ansible.builtin.file:
+      path: /app
+      state: directory
+      owner: botique
+      group: botique
+      mode: '0755'
+
+  - name: download ths shipping code form git
+    ansible.builtin.git:
+      repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
+      dest: /app
+      version: main
+    become_user: botique
+
+  - name: download the dependencies 
+    ansible.builtin.command: go mod download
+    args:
+      chdir: /app/src/shippingservice
+    become_user: botique
+
+  - name: build shipping appplication
+    ansible.builtin.command: go build -o shipping . 
+    args:
+      chdir: /app/src/shippingservice 
+    become_user: botique
+
+  - name: create the systemd service
+    ansible.builtin.copy:
+      src: shipping.service
+      dest: /etc/systemd/system/shipping.service
+
+  - name: daemon re load 
+    ansible.builtin.systemd_service:
+      name: shipping.service
+      state: started
+      daemon_reload: true
+      enabled: true 
+
+  
+
+
+
+
+ 
+   

@@ -1,0 +1,59 @@
+
+- name: configure the cartservice server
+  become: yes
+  hosts: cart
+  tasks:
+
+  - name: install dotnet sdk
+    ansible.builtin.dnf:
+      name:
+        - dotnet-sdk-10.0
+        - git
+      state: present
+
+  - name: create botique system user
+    ansible.builtin.user:
+      name: botique
+      shell: /sbin/nologin
+      system: true
+      home: /app
+
+  - name: create application directory
+    ansible.builtin.file:
+      path: /app
+      state: directory
+      owner: botique
+      group: botique
+      mode: '0755'
+
+  - name: download cartservice code from git
+    ansible.builtin.git:
+      repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
+      dest: /app
+      version: main
+    become_user: botique
+
+  - name: publish cartservice application
+    ansible.builtin.command: >
+      dotnet publish cartservice.csproj
+      -p:PublishSingleFile=true
+      --self-contained true
+      -p:PublishTrimmed=true
+      -p:TrimMode=full
+      -c Release
+      -o out
+    args:
+      chdir: /app/src/cartservice
+    become_user: botique
+
+  - name: create the systemd service
+    ansible.builtin.copy:
+      src: cartservice.service
+      dest: /etc/systemd/system/cartservice.service
+
+  - name: daemon reload
+    ansible.builtin.systemd_service:
+      name: cartservice.service
+      state: started
+      daemon_reload: true
+      enabled: true
