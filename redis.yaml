@@ -26,3 +26,9 @@
       name: redis
       state: started
       enabled: true
+
+  - name: restart and enable redis service
+    ansible.builtin.systemd_service:
+      name: redis
+      state: restarted
+      enabled: true
