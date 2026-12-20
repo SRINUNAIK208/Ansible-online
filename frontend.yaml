@@ -1,4 +1,4 @@
-- name: configure productcatalog server
+- name: configure fronetnd server
   become: yes 
   hosts: frontend
   tasks:
@@ -22,23 +22,23 @@
       group: botique
       mode: '0755'
 
-  - name: download product catalog source code
+  - name: download frontend catalog source code
     ansible.builtin.git:
       repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
-      dest: /app
+      dest: /app/frontend
       version: main
     become_user: botique
 
   - name: download the dependencies 
     ansible.builtin.command: go mod download
     args:
-      chdir: /app/src/frontend
+      chdir: /app/frontend/src/frontend
     become_user: botique
 
   - name: build productcatalog appplication
     ansible.builtin.command: go build -o frontend . 
     args:
-      chdir: /app/src/frontend 
+      chdir: /app/frontend/src/frontend 
     become_user: botique
 
   - name: create the systemd service
