@@ -38,7 +38,7 @@
       
   - name: install the dependencies 
     community.general.npm:
-      path: /app/currency/src/currencyservice
+      path: /app/currency
       state: present
     
 
