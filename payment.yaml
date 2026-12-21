@@ -37,6 +37,11 @@
       dest: /app/payment
       remote_src: yes
 
+  - name: install C++ compiler
+    ansible.builtin.dnf:
+      name: gcc-c++
+      state: present
+
 
   - name: install the dependencies 
     community.general.npm:
