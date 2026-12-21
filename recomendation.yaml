@@ -20,22 +20,26 @@
 
   - name: create appplication directory 
     ansible.builtin.file:
-      path: /app
+      path: /app/recommendation
       state: directory
-      owner: botique
-      group: botique
-      mode: '0755'
+      
 
+     
   - name: download ths recommendation code form git
-    ansible.builtin.git:
-      repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
+    ansible.builtin.get_url:
+      url: 'https://online-boutique-deployment-artifacts.s3.us-east-1.amazonaws.com/recommendation.zip'
+      dest: /tmp/recommendation.zip
+    
+
+  - name: untar the currency code
+    ansible.builtin.unarchive:
+      src: /tmp/recommendation.zip
       dest: /app/recommendation
-      version: main
-    become_user: botique
+      remote_src: yes
 
   - name: install the dependencies 
     ansible.builtin.pip:
-      requirements: /app/recommendation/src/recommendationservice/requirements.txt
+      requirements: /app/recommendation/requirements.txt
     
     
 

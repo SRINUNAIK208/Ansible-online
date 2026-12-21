@@ -2,12 +2,12 @@
   become: yes 
   hosts: payment
   tasks:
+  - name: switch to nodejs 20
+    ansible.builtin.command: dnf module switch-to nodejs:20 -y
+
   - name: install nodejs 
     ansible.builtin.dnf:
-      name: 
-      - nodejs
-      - git
-      - npm
+      name: nodejs
       state: present 
 
   
@@ -20,22 +20,27 @@
 
   - name: create appplication directory 
     ansible.builtin.file:
-      path: /app
+      path: /app/payment
       state: directory
-      owner: botique
-      group: botique
-      mode: '0755'
+      
 
+ 
   - name: download ths payment code form git
-    ansible.builtin.git:
-      repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
+    ansible.builtin.get_url:
+      url: 'https://online-boutique-deployment-artifacts.s3.us-east-1.amazonaws.com/payment.zip'
+      dest: /tmp/payment.zip
+    
+
+  - name: untar the currency code
+    ansible.builtin.unarchive:
+      src: /tmp/payment.zip
       dest: /app/payment
-      version: main
-    become_user: botique
+      remote_src: yes
+
 
   - name: install the dependencies 
     community.general.npm:
-      path: /app/payment/src/paymentservice
+      path: /app/payment/
       state: present
     
 

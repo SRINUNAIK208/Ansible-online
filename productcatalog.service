@@ -5,12 +5,12 @@ After=network.target
 [Service]
 User=botique
 Group=botique
-WorkingDirectory=/app/product/src/productcatalogservice
+WorkingDirectory=/app/product
 
 Environment="PORT=3550"
 Environment="DISABLE_PROFILER=1"
 
-ExecStart=/app/product/src/productcatalogservice/productcatalog
+ExecStart=/app/product/productcatalog
 
 Restart=always
 RestartSec=5

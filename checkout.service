@@ -6,7 +6,7 @@ After=network.target
 [Service]
 User=botique
 Group=botique
-WorkingDirectory=/app/checkout/src/checkoutservice
+WorkingDirectory=/app/checkout/
 
 Environment="PORT=5050"
 Environment="ENABLE_TRACING=0"
@@ -19,7 +19,7 @@ Environment="CURRENCY_SERVICE_ADDR=172.31.24.126:7000"
 Environment="EMAIL_SERVICE_ADDR=172.31.27.181:8080"
 Environment="PAYMENT_SERVICE_ADDR=172.31.20.239:50051"
 
-ExecStart=/app/checkout/src/checkoutservice/checkout
+ExecStart=/app/checkout/checkout
 
 Restart=always
 RestartSec=5

@@ -16,29 +16,31 @@
 
   - name: create appplication directory 
     ansible.builtin.file:
-      path: /app
+      path: /app/product
       state: directory
-      owner: botique
-      group: botique
-      mode: '0755'
+      
+  - name: download ths product code form git
+    ansible.builtin.get_url:
+      url: 'https://online-boutique-deployment-artifacts.s3.us-east-1.amazonaws.com/product.zip'
+      dest: /tmp/product.zip
+    
 
-  - name: download ths frontend code form git
-    ansible.builtin.git:
-      repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
+  - name: untar the currency code
+    ansible.builtin.unarchive:
+      src: /tmp/product.zip
       dest: /app/product
-      version: main
-    become_user: botique
+      remote_src: yes
 
   - name: download the dependencies 
     ansible.builtin.command: go mod download
     args:
-      chdir: /app/product/src/productcatalogservice
+      chdir: /app/product
     become_user: botique
 
   - name: build frontend appplication
     ansible.builtin.command: go build -o productcatalog . 
     args:
-      chdir: /app/product/src/productcatalogservice 
+      chdir: /app/product
     become_user: botique
 
   - name: create the systemd service
@@ -48,7 +50,7 @@
 
   - name: daemon re load 
     ansible.builtin.systemd_service:
-      name: productcatalog.service
+      name: productcatalog
       state: started
       daemon_reload: true
       enabled: true 

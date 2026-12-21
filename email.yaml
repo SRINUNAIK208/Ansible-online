@@ -20,22 +20,26 @@
 
   - name: create appplication directory 
     ansible.builtin.file:
-      path: /app
+      path: /app/email
       state: directory
-      owner: botique
-      group: botique
-      mode: '0755'
+      
 
-  - name: download ths email code form git
-    ansible.builtin.git:
-      repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
+ 
+  - name: download ths frontend code form git
+    ansible.builtin.get_url:
+      url: 'https://online-boutique-deployment-artifacts.s3.us-east-1.amazonaws.com/email.zip'
+      dest: /tmp/email.zip
+    
+
+  - name: untar the currency code
+    ansible.builtin.unarchive:
+      src: /tmp/email.zip
       dest: /app/email
-      version: main
-    become_user: botique
+      remote_src: yes
 
   - name: install the dependencies 
     ansible.builtin.pip:
-      requirements: /app/email/src/emailservice/requirements.txt
+      requirements: /app/email/requirements.txt
     
     
 
@@ -47,7 +51,7 @@
 
   - name: daemon re load 
     ansible.builtin.systemd_service:
-      name: email.service
+      name: email
       state: started
       daemon_reload: true
       enabled: true 

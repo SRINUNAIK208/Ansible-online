@@ -16,29 +16,35 @@
 
   - name: create appplication directory 
     ansible.builtin.file:
-      path: /app
+      path: /app/shipping
       state: directory
-      owner: botique
-      group: botique
-      mode: '0755'
+      
 
+  
+     
   - name: download ths shipping code form git
-    ansible.builtin.git:
-      repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
+    ansible.builtin.get_url:
+      url: 'https://online-boutique-deployment-artifacts.s3.us-east-1.amazonaws.com/shipping.zip'
+      dest: /tmp/shipping.zip
+    
+
+  - name: untar the currency code
+    ansible.builtin.unarchive:
+      src: /tmp/shipping.zip
       dest: /app/shipping
-      version: main
-    become_user: botique
+      remote_src: yes
+
 
   - name: download the dependencies 
     ansible.builtin.command: go mod download
     args:
-      chdir: /app/shipping/src/shippingservice
+      chdir: /app/shipping/
     become_user: botique
 
   - name: build shipping appplication
     ansible.builtin.command: go build -o shipping . 
     args:
-      chdir: /app/shipping/src/shippingservice 
+      chdir: /app/shipping/ 
     become_user: botique
 
   - name: create the systemd service

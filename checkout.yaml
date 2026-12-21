@@ -16,29 +16,32 @@
 
   - name: create appplication directory 
     ansible.builtin.file:
-      path: /app
+      path: /app/checkout
       state: directory
-      owner: botique
-      group: botique
-      mode: '0755'
+      
 
-  - name: download ths checkout code form git
-    ansible.builtin.git:
-      repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
+  - name: download ths cart code form git
+    ansible.builtin.get_url:
+      url: 'https://online-boutique-deployment-artifacts.s3.us-east-1.amazonaws.com/checkout.zip'
+      dest: /tmp/checkout.zip
+    
+
+  - name: untar the currency code
+    ansible.builtin.unarchive:
+      src: /tmp/checkout.zip
       dest: /app/checkout
-      version: main
-    become_user: botique
-
+      remote_src: yes
+      
   - name: download the dependencies 
     ansible.builtin.command: go mod download
     args:
-      chdir: /app/checkout/src/checkoutservice
+      chdir: /app/checkout
     become_user: botique
 
   - name: build checkout appplication
     ansible.builtin.command: go build -o checkout . 
     args:
-      chdir: /app/checkout/src/checkoutservice 
+      chdir: /app/checkout
     become_user: botique
 
   - name: create the systemd service

@@ -6,14 +6,14 @@ After=network.target
 [Service]
 User=botique
 Group=botique
-WorkingDirectory=/app/shipping/src/shippingservice
+WorkingDirectory=/app/shipping
 
 Environment="PORT=50051"
 Environment="DISABLE_TRACING=1"
 Environment="DISABLE_PROFILER=1"
 Environment="DISABLE_STATS=1"
 
-ExecStart=/app/shipping/src/shippingservice/shipping
+ExecStart=/app/shipping/shipping
 
 Restart=always
 RestartSec=5
