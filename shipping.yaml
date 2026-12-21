@@ -39,13 +39,13 @@
     ansible.builtin.command: go mod download
     args:
       chdir: /app/shipping/
-    become_user: botique
+    
 
   - name: build shipping appplication
     ansible.builtin.command: go build -o shipping . 
     args:
       chdir: /app/shipping/ 
-    become_user: botique
+    
 
   - name: create the systemd service
     ansible.builtin.copy:
