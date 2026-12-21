@@ -20,19 +20,22 @@
 
   - name: create appplication directory 
     ansible.builtin.file:
-      path: /app
+      path: /app/currency
       state: directory
-      owner: botique
-      group: botique
-      mode: '0755'
+     
 
-  - name: download ths checkout code form git
-    ansible.builtin.git:
-      repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
+  - name: download ths currency code form git
+    ansible.builtin.get_url:
+      url: 'https://online-boutique-deployment-artifacts.s3.us-east-1.amazonaws.com/currency.zip'
+      dest: /tmp/currency.zip
+    
+
+  - name: untar the currency code
+    ansible.builtin.unarchive:
+      src: /tmp/currency.zip
       dest: /app/currency
-      version: main
-    become_user: botique
-
+      remote_src: yes
+      
   - name: install the dependencies 
     community.general.npm:
       path: /app/currency/src/currencyservice
