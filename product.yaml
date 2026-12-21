@@ -35,7 +35,7 @@
     ansible.builtin.command: go mod download
     args:
       chdir: /app/product
-    become_user: botique
+   
 
   - name: build frontend appplication
     ansible.builtin.command: go build -o productcatalog . 
