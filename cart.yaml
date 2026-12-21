@@ -20,31 +20,33 @@
 
   - name: create application directory
     ansible.builtin.file:
-      path: /app
+      path: /app/cart
       state: directory
-      owner: botique
-      group: botique
-      mode: '0755'
+      
 
-  - name: download cartservice code from git
-    ansible.builtin.git:
-      repo: 'https://github.com/SRINUNAIK208/microservices-demo.git'
+  - name: download ths cart code form git
+    ansible.builtin.get_url:
+      url: 'https://online-boutique-deployment-artifacts.s3.us-east-1.amazonaws.com/cart.zip'
+      dest: /tmp/cart.zip
+    
+
+  - name: untar the currency code
+    ansible.builtin.unarchive:
+      src: /tmp/cart.zip
       dest: /app/cart
-      version: main
-    become_user: botique
-
+      remote_src: yes
+      
   - name: publish cartservice application
     ansible.builtin.command: >
       dotnet publish cartservice.csproj
+      -r linux-x64
       -p:PublishSingleFile=true
       --self-contained true
-      -p:PublishTrimmed=true
-      -p:TrimMode=full
       -c Release
       -o out
     args:
-      chdir: /app/cart/src/cartservice/src
-    become_user: botique
+      chdir: /app/cart
+    
 
   - name: create the systemd service
     ansible.builtin.copy:

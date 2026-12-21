@@ -6,13 +6,13 @@ After=network.target
 [Service]
 User=botique
 Group=botique
-WorkingDirectory=/app/cart/src/cartservice/src/out
+WorkingDirectory=/app/cart/out
 
 Environment="DOTNET_EnableDiagnostics=0"
 Environment="ASPNETCORE_HTTP_PORTS=7070"
 Environment="REDIS_ADDR=172.31.30.25:6379"
 
-ExecStart=/app/cart/src/cartservice/src/out/cartservice
+ExecStart=/app/cart/out/cartservice
 
 Restart=always
 RestartSec=5
