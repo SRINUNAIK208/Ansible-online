@@ -41,7 +41,7 @@
     ansible.builtin.command: go build -o productcatalog . 
     args:
       chdir: /app/product
-    become_user: botique
+   
 
   - name: create the systemd service
     ansible.builtin.copy:
