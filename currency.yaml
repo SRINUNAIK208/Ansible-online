@@ -2,11 +2,13 @@
   become: yes 
   hosts: currency
   tasks:
-  - name: disabled latest version
-    ansible.builtin.command: dnf module disable nodejs -y
+  # - name: disabled latest version
+  #   ansible.builtin.command: dnf module disable nodejs -y
 
-  - name: enabled old version of nodejs 
-    ansible.builtin.command: dnf module enable nodejs:20 -y
+  # - name: enabled old version of nodejs 
+  #   ansible.builtin.command: dnf module enable nodejs:20 -y
+  - name: switch to nodejs 20
+    ansible.builtin.command: dnf module switch-to nodejs:20 -y
 
   - name: install nodejs 
     ansible.builtin.dnf:
