@@ -40,7 +40,7 @@
 
   - name: install the dependencies 
     community.general.npm:
-      path: /app/payment/
+      path: /app/payment
       state: present
     
 
